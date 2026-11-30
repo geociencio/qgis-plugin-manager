@@ -75,7 +75,7 @@ class TestDocsCommand(_CommandTestBase):
 
         self.assertEqual(exit_code, 0)
         call_args = mock_run.call_args.args
-        self.assertEqual(call_args[0], root)
+        self.assertEqual(call_args[0], root.resolve())
         self.assertEqual(call_args[1:3], ("docs", "validate"))
         self.assertIn("--style", call_args)
         self.assertIn("google", call_args)
