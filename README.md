@@ -290,7 +290,7 @@ qgis-manage clean
 qgis-manage dclean
 ```
 
-> **Note**: `analyze` and `security` rely on [qgis-plugin-analyzer](https://pypi.org/project/qgis-plugin-analyzer/) **>=1.18.0**, available via the `dev` extra. `security --portal` needs the analyzer `[portal]` extras (Bandit, detect-secrets, Flake8).
+> **Note**: `analyze` and `security` rely on [qgis-plugin-analyzer](https://pypi.org/project/qgis-plugin-analyzer/) **>=1.20.0**, available via the `dev` extra. `security --portal` needs the analyzer `[portal]` extras (Bandit, detect-secrets, Flake8).
 
 ---
 

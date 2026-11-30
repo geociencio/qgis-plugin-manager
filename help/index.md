@@ -16,6 +16,7 @@ Subcommands:
     init               Initialize a new QGIS plugin project scaffolding
     clean              Remove Python cache files and build artifacts
     analyze            Run QGIS Plugin Analyzer on the project
+    docs               Validate docstring structure (Args, Returns, Raises)
     security           Run a security audit (secrets and PyQGIS rules)
     validate           Validate metadata.txt compliance and project structure
     profiles           List QGIS profiles and plugin counts

@@ -1,7 +1,9 @@
 """Helpers to invoke the external qgis-plugin-analyzer tool."""
 
 import logging
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
@@ -16,12 +18,24 @@ def reset_analyzer_cache() -> None:
     _ANALYZER_AVAILABLE = None
 
 
+def _analyzer_binary() -> str | None:
+    """Prefer the analyzer script installed beside the current interpreter."""
+    candidate = Path(sys.executable).with_name("qgis-analyzer")
+    if candidate.is_file():
+        return str(candidate)
+    return shutil.which("qgis-analyzer")
+
+
 def _analyzer_available() -> bool:
     global _ANALYZER_AVAILABLE
     if _ANALYZER_AVAILABLE is None:
+        binary = _analyzer_binary()
+        if binary is None:
+            _ANALYZER_AVAILABLE = False
+            return False
         try:
             subprocess.run(
-                ["qgis-analyzer", "--version"],
+                [binary, "--version"],
                 capture_output=True,
                 check=True,
                 timeout=10,
@@ -39,14 +53,11 @@ def _analyzer_available() -> bool:
 
 
 def _build_command(root: Path, subcommand: str, args: tuple[str, ...]) -> list[str]:
+    binary = _analyzer_binary()
     prefix = (
-        ["qgis-analyzer"]
-        if _analyzer_available()
-        else [
-            "uv",
-            "run",
-            "qgis-analyzer",
-        ]
+        [binary]
+        if _analyzer_available() and binary is not None
+        else ["uv", "run", "qgis-analyzer"]
     )
     return [*prefix, subcommand, *args, str(root)]
 

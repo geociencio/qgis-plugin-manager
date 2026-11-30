@@ -1,11 +1,10 @@
 # Upstream Gate Integration — qgis-manage & qgis-analyzer
 
 > **Date**: 2026-10-25
-> **Status**: manager portal and analyzer 1.18.0 are available; SecInterp migration
-> remains pending.
+> **Status**: manager portal, docstring validation and analyzer 1.20.0 are available; SecInterp migration remains pending.
 > **Scope**: move SecInterp's portal gates into the two reusable tools, without
 > duplicating responsibilities.
-> **Baseline**: `qgis-manage 0.15.0`, `qgis-plugin-analyzer 1.18.0`.
+> **Baseline**: `qgis-manage 0.17.0`, `qgis-plugin-analyzer 1.20.0`.
 
 > **Implementation update (0.14.0)**: `validation/artifact.py`, `validate --zip`,
 > post-build `package --repo-check`, the 25 MB ZIP limit, 0644/0755 modes,

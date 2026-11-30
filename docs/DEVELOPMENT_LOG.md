@@ -1,5 +1,13 @@
 # Development Log: qgis-manage
 
+## [2026-11-29] Docs Validation Integration
+- **Achievement**: Added `qgis-manage docs validate` on analyzer 1.20.
+- **Changes**:
+    - Raised analyzer floor to 1.20.0 and refreshed the lock.
+    - Added human/JSON modes and passthrough flags.
+    - Prefer the analyzer executable beside the current interpreter.
+- **Quality**: 463 tests, 96.10 % statements, 90.20 % branches, 94.71 % combined.
+
 ## [2026-11-18] Release v0.17.0 — Structural Refactor
 - **Achievement**: Completed B1–B7 and published the refactor.
 - **Changes**:

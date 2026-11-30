@@ -22,3 +22,12 @@ def test_analyzer_availability_is_cached(mock_run: Mock) -> None:
     assert run_qgis_analyzer(Path("."), "analyze") == 0
     # probe + two analyzer calls, not two probes.
     assert mock_run.call_count == 3
+
+
+@patch("qgis_manager.cli.analyzer.shutil.which", return_value=None)
+@patch("qgis_manager.cli.analyzer.Path.is_file", return_value=False)
+def test_analyzer_missing_binary_falls_back_to_uv(mock_is_file, mock_which):
+    from qgis_manager.cli.analyzer import _build_command
+
+    command = _build_command(Path("."), "docs", ("validate",))
+    assert command[:3] == ["uv", "run", "qgis-analyzer"]

@@ -15,7 +15,8 @@ Arguments:
 Options:
   -h, --help            show this help message and exit
   --strict              Enable strict gold-standard rules
-  -o, --output OUTPUT   Output directory for reports
+  -o OUTPUT, --output OUTPUT
+                        Output directory for reports
   --portal              Run Bandit/detect-secrets/Flake8 plus native rules
   --exclude EXCLUDE     Additional analyzer exclude pattern (repeatable)
   --json                Emit a machine-readable security report

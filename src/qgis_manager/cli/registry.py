@@ -10,6 +10,7 @@ from .commands.clean import CleanCommand
 from .commands.compile import CompileCommand
 from .commands.dclean import DCleanCommand
 from .commands.deploy import DeployCommand
+from .commands.docs import DocsCommand
 from .commands.hooks import HooksCommand
 from .commands.ignore import IgnoreCommand
 from .commands.init import InitCommand
@@ -30,6 +31,7 @@ COMMAND_CLASSES: tuple[type[BaseCommand], ...] = (
     InitCommand,
     CleanCommand,
     AnalyzeCommand,
+    DocsCommand,
     SecurityCommand,
     ValidateCommand,
     ProfilesCommand,

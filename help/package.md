@@ -15,7 +15,8 @@ Arguments:
 
 Options:
   -h, --help            show this help message and exit
-  -o, --output OUTPUT   Output directory for ZIP
+  -o OUTPUT, --output OUTPUT
+                        Output directory for ZIP
   --dev                 Include development files in package
   --repo-check          Strictly validate official repository compliance
                         before packaging

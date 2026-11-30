@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Docstring validation**: `qgis-manage docs validate` delegates to analyzer 1.20 `docs validate`, supports `--strict`, `--style`, `--include-private`, `--skip-short-docstrings`, repeatable `--exclude` and `--json`.
+- **Analyzer floor**: `qgis-plugin-analyzer>=1.20.0` is now required for `docs`, `analyze` and `security`.
+
+
 ## [0.17.0] - 2026-11-18
 
 ### Changed

@@ -522,7 +522,7 @@ requires-dist = [
     { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=4.5.1" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5.0" },
-    { name = "qgis-plugin-analyzer", marker = "extra == 'dev'", specifier = ">=1.18.0" },
+    { name = "qgis-plugin-analyzer", marker = "extra == 'dev'", specifier = ">=1.20.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.14.10" },
     { name = "types-setuptools", marker = "extra == 'dev'", specifier = ">=80.9.0.20251223" },
 ]
@@ -535,17 +535,17 @@ dev = [
     { name = "pre-commit", specifier = ">=4.5.1" },
     { name = "pytest", specifier = ">=8.0" },
     { name = "pytest-cov", specifier = ">=5.0" },
-    { name = "qgis-plugin-analyzer", specifier = ">=1.18.0" },
+    { name = "qgis-plugin-analyzer", specifier = ">=1.20.0" },
     { name = "ruff", specifier = ">=0.14.10" },
 ]
 
 [[package]]
 name = "qgis-plugin-analyzer"
-version = "1.18.0"
+version = "1.20.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/eb/48/87251a011a446207d902117a1c3461e37adc70669dd2d04e09ea3fd8bf45/qgis_plugin_analyzer-1.18.0.tar.gz", hash = "sha256:7fbfb8932692c8813c92b418f9d462a190293c92899893ff76c02a04cd8882ec", size = 168987, upload-time = "2026-10-26T01:41:14.211Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b7/4f/bb63c0d13460fd5fb546473dbd163479ef38e703e71547f76e2d70a4b4df/qgis_plugin_analyzer-1.20.0.tar.gz", hash = "sha256:f6544cf1f2e47be7a447f71315af9339a29c142f42d47dde5bf9a56418d162be", size = 140366, upload-time = "2026-11-30T02:22:26.281Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/94/de/0b26ab09fe6d9f1d6fb4e6cc46b4a214f3564f14d759c7b752765b673b6a/qgis_plugin_analyzer-1.18.0-py3-none-any.whl", hash = "sha256:8260188c08fc09c219d0d75cffb7bbc147e65d494fd7c561f43aad64fa8bf779", size = 159319, upload-time = "2026-10-26T01:41:12.949Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/44/228dc993970d1feed5634c7b641cac483cee22ec57d1a9834f7b8c6f6b5d/qgis_plugin_analyzer-1.20.0-py3-none-any.whl", hash = "sha256:61f5734283310265039d3d96a44b883c854f1a06ccf0be76688195df85697cdd", size = 178581, upload-time = "2026-11-30T02:22:25.218Z" },
 ]
 
 [[package]]

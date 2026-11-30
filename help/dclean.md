@@ -13,7 +13,7 @@ Arguments:
 
 Options:
   -h, --help            show this help message and exit
-  -p, --profile PROFILE
+  -p PROFILE, --profile PROFILE
                         QGIS profile name or absolute plugins directory
                         (default: configured profile, else 'default')
   --qgis-version QGIS_VERSION
