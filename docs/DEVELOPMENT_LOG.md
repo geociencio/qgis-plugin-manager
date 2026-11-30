@@ -9,6 +9,15 @@
 - **Quality**: 463 tests, 96.10 % statements, 90.20 % branches, 94.71 % combined.
 - **Release**: `v0.18.0` published on GitHub and PyPI.
 
+## [2026-11-29] Release v0.18.0 — Docstring Validation
+- **Achievement**: Added `docs validate` and analyzer 1.20 floor.
+- **Changes**:
+    - New command with human/JSON modes and strict/style/exclude flags.
+    - Analyzer executable resolution fixed for venv installs.
+    - Baseline report: 56 files, 273 public items, 169 errors, 83 warnings.
+- **Quality**: 463 tests, 96.10 % statements, 90.20 % branches, 94.71 % combined.
+- **Release**: `v0.18.0` published on GitHub and PyPI.
+
 ## [2026-11-29] Docs Validation Integration
 - **Achievement**: Added `qgis-manage docs validate` on analyzer 1.20.
 - **Changes**:
