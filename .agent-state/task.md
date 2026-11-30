@@ -1,10 +1,10 @@
-# Phase: 0.17.0 Refactor
+# Phase: Docs Validation (0.18.0)
 
 ## Status
-- **Phase**: B8 complete (2026-11-18); 0.17.0 published.
-- **Refactor**: B1–B8 complete; 0.17.0 published.
-- **Quality**: 456 tests, 96.05 % statements, 90.08 % branches, 94.63 % combined,
-  C901 = 0; runtime dependencies = 0. Version 0.17.0.
+- **Phase**: docs integration implemented 2026-11-29; 0.18.0 pending.
+- **Feature**: `docs validate` on analyzer 1.20; Phase 2 docstring cleanup pending.
+- **Quality**: 463 tests, 96.10 % statements, 90.20 % branches, 94.71 % combined,
+  C901 = 0; runtime dependencies = 0.
 
 ## Completed
 1. [x] B1 — PathPolicy and ProjectWalker.
@@ -17,5 +17,6 @@
 8. [x] B8 — release 0.17.0.
 
 ## Next
-- No active phase. Run `/close-session` to archive this cycle.
+- Release 0.18.0 after final validation.
+- Phase 2: docstring cleanup per `docs/plans/v0.18.0_docs_validation_plan.md`.
 - Resume with `/start-session`.

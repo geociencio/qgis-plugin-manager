@@ -2,12 +2,13 @@
 
 **Date**: 2026-11-18
 **Last session**: `security_correctness_release` (closed; 0.16.2 published)
-**Current session**: 0.17.0 B8 complete; release published (2026-11-18).
-**Context**: qgis-manage is **0.16.2**, **456 tests**, **94.63 %** combined
-coverage; B1–B7 refactor complete.
+**Current session**: docs validation integrated (2026-11-29); 0.18.0 pending.
+**Context**: qgis-manage is **0.17.0**, **463 tests**, **94.71 %** combined
+coverage; docs validate integrated on analyzer 1.20.
 
 ## Pending
-- No active release. Run `/close-session`; then SecInterp/analyzer cross-repo work.
+- Release 0.18.0.
+- Then Phase 2 docstring cleanup (169 errors/79 warnings baseline).
 - Cross-repo: SecInterp migration and upstream analyzer refinements.
 
 ## Command to resume
