@@ -1,5 +1,14 @@
 # Development Log: qgis-manage
 
+## [2026-11-29] Release v0.18.1 — Docstring Cleanup
+- **Achievement**: Reduced docs validation from 169 errors to 0.
+- **Changes**:
+    - Completed public Args/Returns/Raises sections.
+    - Added the zero-error docs gate to CI.
+    - Kept two reviewed indirect-OSError warnings.
+- **Quality**: 463 tests, 96.10 % statements, 90.20 % branches, 94.71 % combined.
+- **Release**: `v0.18.1` published on GitHub and PyPI.
+
 ## [2026-11-29] Phase 2 — Docstring Cleanup
 - **Achievement**: Reduced docs validation from 169 errors to zero.
 - **Changes**:

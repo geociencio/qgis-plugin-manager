@@ -1,7 +1,7 @@
 # qgis-manage docs
 
 ```text
-qgis-manage docs v0.18.0
+qgis-manage docs v0.18.1
 Validate docstring structure (Args, Returns, Raises)
 
 Usage: qgis-manage docs [-h] SUBCOMMAND ...
