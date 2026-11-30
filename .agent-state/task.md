@@ -1,7 +1,7 @@
 # Phase: Docs Validation (0.18.0)
 
 ## Status
-- **Phase**: 0.18.0 published 2026-11-29; Phase 2 docstring cleanup pending.
+- **Phase**: Phase 2 docstring cleanup complete (0 errors, 2 warnings); 0.18.1 pending.
 - **Feature**: `docs validate` on analyzer 1.20; Phase 2 docstring cleanup pending.
 - **Quality**: 463 tests, 96.10 % statements, 90.20 % branches, 94.71 % combined,
   C901 = 0; runtime dependencies = 0.
@@ -17,6 +17,6 @@
 8. [x] B8 — release 0.17.0.
 
 ## Next
-- Phase 2: docstring cleanup (baseline 169 errors / 83 warnings).
+- Release 0.18.1 with the docstring cleanup and CI gate.
 - Phase 2: docstring cleanup per `docs/plans/v0.18.0_docs_validation_plan.md`.
 - Resume with `/start-session`.
