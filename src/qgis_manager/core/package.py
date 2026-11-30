@@ -47,6 +47,11 @@ class PackageWorkflow:
         self,
         package: Callable[..., Path] | None = None,
     ) -> None:
+        """Initialize the package workflow.
+
+        Args:
+            package: Packaging callable; defaults to create_plugin_package.
+        """
         self.package = package or create_plugin_package
 
     def create(
@@ -54,7 +59,15 @@ class PackageWorkflow:
         request: PackageRequest,
         callback: Callable[[int], Any] | None = None,
     ) -> PackageResult:
-        """Create the ZIP and return its path."""
+        """Create the ZIP and return its path.
+
+        Args:
+            request: Package operation options.
+            callback: Optional per-item progress callback.
+
+        Returns:
+            The package result.
+        """
         zip_path = self.package(
             request.project_root,
             output_dir=request.output_dir,
@@ -68,12 +81,26 @@ class PackageWorkflow:
 
 
 def is_prerelease(version: str) -> bool:
-    """Return True if the version looks like a pre-release (rc, alpha, beta, dev)."""
+    """Return True if the version looks like a pre-release (rc, alpha, beta, dev).
+
+    Args:
+        version: Version string to inspect.
+
+    Returns:
+        True when the version contains a prerelease marker.
+    """
     return bool(re.search(r"[-.](?:rc|alpha|beta|dev)\d*", version, re.IGNORECASE))
 
 
 def get_git_info(project_root: Path) -> tuple[str | None, int | None]:
-    """Return the (commit SHA, commit count) from git, or (None, None)."""
+    """Return the (commit SHA, commit count) from git, or (None, None).
+
+    Args:
+        project_root: Directory used as the git working tree.
+
+    Returns:
+        A ``(sha, count)`` tuple, or ``(None, None)`` when git is unavailable.
+    """
     try:
         sha = subprocess.run(
             ["git", "rev-parse", "HEAD"],
@@ -129,6 +156,17 @@ def stamp_metadata_text(
     Existing keys in the ``[general]`` section are updated in place; new keys are
     appended at the end of that section. Comments, blank lines and other sections
     are left untouched.
+
+    Args:
+        text: Original metadata.txt content.
+        version: Optional version override.
+        commit_sha: Optional git commit SHA.
+        commit_number: Optional git commit count.
+        timestamp: Optional build timestamp.
+        experimental: Optional experimental flag.
+
+    Returns:
+        Updated metadata content.
     """
     updates = _build_metadata_updates(
         version, commit_sha, commit_number, timestamp, experimental
@@ -276,16 +314,19 @@ def create_plugin_package(
     Create a distributable ZIP package for the plugin.
 
     Args:
-        project_root: Root directory of the plugin project
-        output_dir: Output directory for the ZIP file (default: project_root/dist)
-        include_dev: Include development files in the package
-        stamp: Inject build metadata (version, git SHA, datetime, experimental)
-            into the packaged metadata.txt without modifying the source file
-        release_version: Override the version used for the ZIP name and stamping
-        normalize_permissions: Normalize ZIP modes to 0644/0755 and timestamps
+        project_root: Root directory of the plugin project.
+        output_dir: Output directory for the ZIP (default: project_root/dist).
+        include_dev: Include development files in the package.
+        callback: Optional per-item progress callback.
+        stamp: Inject build metadata into the packaged metadata.txt.
+        release_version: Override the ZIP/stamp version.
+        normalize_permissions: Normalize ZIP modes and timestamps.
 
     Returns:
-        Path to the created ZIP file
+        Path to the created ZIP file.
+
+    Raises:
+        ValueError: If the plugin slug or release version is unsafe.
     """
     metadata = get_plugin_metadata(project_root)
     slug = validate_slug(str(metadata["slug"]), source="plugin metadata")

@@ -1,3 +1,5 @@
+"""External dependency installation policy."""
+
 import logging
 import re
 import subprocess
@@ -19,7 +21,14 @@ _REQUIREMENT_RE = re.compile(
 
 
 def is_valid_requirement(requirement: str) -> bool:
-    """Return True for a conservative PEP 508 requirement."""
+    """Return True for a conservative PEP 508 requirement.
+
+    Args:
+        requirement: Requirement string to validate.
+
+    Returns:
+        True when the requirement is syntactically safe.
+    """
     if not requirement or requirement.startswith("-"):
         return False
     if any(character in requirement for character in "\r\n\x00"):
@@ -38,7 +47,14 @@ class DependencyPolicy:
 
 
 def get_dependencies(project_root: Path) -> list[str]:
-    """Read dependencies from pyproject.toml."""
+    """Read dependencies from pyproject.toml.
+
+    Args:
+        project_root: Project root containing pyproject.toml.
+
+    Returns:
+        Declared dependency strings, or an empty list.
+    """
     pyproject_path = project_root / "pyproject.toml"
     if not pyproject_path.exists():
         return []
@@ -55,7 +71,16 @@ def install_external_libs(
     target_dir: str = "libs",
     policy: DependencyPolicy | None = None,
 ) -> bool:
-    """Install external libraries to a target directory using pip/uv."""
+    """Install external libraries to a target directory using pip/uv.
+
+    Args:
+        project_root: Project root containing pyproject.toml.
+        target_dir: Project-relative installation directory.
+        policy: Timeout and dry-run policy.
+
+    Returns:
+        True when installation succeeds or there are no dependencies.
+    """
     policy = policy or DependencyPolicy()
     dependencies = get_dependencies(project_root)
     if not dependencies:

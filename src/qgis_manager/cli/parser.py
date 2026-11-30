@@ -39,15 +39,30 @@ class HelpfulArgumentParser(argparse.ArgumentParser):
     """ArgumentParser that renders a title before the usage section."""
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
+        """Initialize the parser with the project help formatter.
+
+        Args:
+            *args: Positional ``ArgumentParser`` arguments.
+            **kwargs: Keyword ``ArgumentParser`` arguments.
+        """
         kwargs.setdefault("formatter_class", _HelpFormatter)
         super().__init__(*args, **kwargs)
         self._title = ""
 
     def set_title(self, title: str) -> None:
-        """Set the headline printed above the description."""
+        """Set the headline printed above the description.
+
+        Args:
+            title: Headline text.
+        """
         self._title = title
 
     def format_help(self) -> str:
+        """Render the custom title, usage, groups and examples.
+
+        Returns:
+            Formatted help text.
+        """
         formatter = self._get_formatter()
 
         header = self._title

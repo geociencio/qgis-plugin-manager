@@ -14,7 +14,15 @@ def emit_json(
     warnings: list[str] | None = None,
     data: dict[str, Any] | None = None,
 ) -> None:
-    """Print a single versioned JSON object on stdout."""
+    """Print a single versioned JSON object on stdout.
+
+    Args:
+        command: Command name.
+        success: Whether the command succeeded.
+        errors: Error messages.
+        warnings: Warning messages.
+        data: Additional payload.
+    """
     console.echo(
         json.dumps(
             {

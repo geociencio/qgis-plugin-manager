@@ -22,13 +22,28 @@ class DocsCommand(BaseCommand):
 
     @property
     def name(self) -> str:
+        """Return the command name.
+
+        Returns:
+            Command name.
+        """
         return "docs"
 
     @property
     def help(self) -> str:
+        """Return the command help text.
+
+        Returns:
+            Help text.
+        """
         return "Validate docstring structure (Args, Returns, Raises)"
 
     def configure_parser(self, parser: argparse.ArgumentParser) -> None:
+        """Configure command-specific arguments.
+
+        Args:
+            parser: Command parser.
+        """
         subparsers = parser.add_subparsers(
             dest="subcommand", metavar="SUBCOMMAND", required=True
         )
@@ -68,6 +83,14 @@ class DocsCommand(BaseCommand):
         )
 
     def execute(self, args: argparse.Namespace) -> int:
+        """Execute the command.
+
+        Args:
+            args: Parsed command-line arguments.
+
+        Returns:
+            Exit code.
+        """
         if args.subcommand != "validate":
             console.echo("❌ Use 'docs validate'.", err=True)
             return 1

@@ -36,7 +36,16 @@ def _color_enabled() -> bool:
 
 
 def style(text: str, fg: str | None = None, bold: bool = False) -> str:
-    """Style ``text`` with ANSI codes when the terminal supports color."""
+    """Style ``text`` with ANSI codes when the terminal supports color.
+
+    Args:
+        text: Text to style.
+        fg: Foreground color name.
+        bold: Whether to render bold text.
+
+    Returns:
+        The styled text, or the original text when color is disabled.
+    """
     if not _color_enabled():
         return text
     codes: list[str] = []
@@ -56,7 +65,14 @@ def echo(
     nl: bool = True,
     color: bool | None = None,
 ) -> None:
-    """Write a message to stdout or stderr."""
+    """Write a message to stdout or stderr.
+
+    Args:
+        message: Value to write.
+        err: Write to stderr instead of stdout.
+        nl: Append a newline.
+        color: Accepted for compatibility; output is already formatted.
+    """
     stream = sys.stderr if err else sys.stdout
     text = str(message)
     stream.write(text + ("\n" if nl else ""))
@@ -64,7 +80,15 @@ def echo(
 
 
 def confirm(prompt: str, default: bool = False) -> bool:
-    """Ask a yes/no question; EOF aborts with ``False``."""
+    """Ask a yes/no question; EOF aborts with ``False``.
+
+    Args:
+        prompt: Question text.
+        default: Answer used for empty input.
+
+    Returns:
+        True for yes, False for no/EOF.
+    """
     suffix = " [Y/n] " if default else " [y/N] "
     try:
         answer = input(f"{prompt}{suffix}").strip().lower()
@@ -76,7 +100,15 @@ def confirm(prompt: str, default: bool = False) -> bool:
 
 
 def prompt(text: str, default: str = "") -> str:
-    """Ask for text input, falling back to ``default`` on empty/EOF."""
+    """Ask for text input, falling back to ``default`` on empty/EOF.
+
+    Args:
+        text: Prompt text.
+        default: Value returned for empty input or EOF.
+
+    Returns:
+        The entered text or the default.
+    """
     suffix = f" [{default}] " if default else " "
     try:
         answer = input(f"{text}{suffix}").strip()
@@ -89,6 +121,13 @@ class ProgressBar:
     """Minimal progress bar compatible with the old callback contract."""
 
     def __init__(self, length: int, label: str = "", show_pos: bool = True) -> None:
+        """Initialize the progress bar.
+
+        Args:
+            length: Total number of steps.
+            label: Initial label.
+            show_pos: Whether to render the current/total position.
+        """
         self.length = max(int(length), 0)
         self.label = label
         self.show_pos = show_pos
@@ -97,10 +136,19 @@ class ProgressBar:
 
     @property
     def current(self) -> int:
+        """Return the current progress value.
+
+        Returns:
+            Number of completed steps.
+        """
         return self._current
 
     def update(self, amount: int) -> None:
-        """Advance by ``amount`` and render when attached to a TTY."""
+        """Advance by ``amount`` and render when attached to a TTY.
+
+        Args:
+            amount: Number of steps to add.
+        """
         self._current += max(int(amount), 0)
         if self._current > self.length:
             self._current = self.length
@@ -115,6 +163,7 @@ class ProgressBar:
         self._rendered = True
 
     def finish(self) -> None:
+        """Finish the progress line when one was rendered."""
         if self._rendered:
             sys.stderr.write("\n")
             sys.stderr.flush()
@@ -127,7 +176,17 @@ def progressbar(
     show_pos: bool = True,
     **_kwargs: Any,
 ) -> Iterator[ProgressBar]:
-    """Context manager matching the progressbar API used by commands."""
+    """Context manager matching the progressbar API used by commands.
+
+    Args:
+        length: Total number of steps.
+        label: Initial label.
+        show_pos: Whether to render the current/total position.
+        **_kwargs: Ignored compatibility options.
+
+    Yields:
+        The progress bar instance.
+    """
     bar = ProgressBar(length, label=label, show_pos=show_pos)
     try:
         yield bar

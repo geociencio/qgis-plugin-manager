@@ -1,3 +1,5 @@
+"""Configuration loading for user and project settings."""
+
 import os
 import sys
 from dataclasses import dataclass, field
@@ -23,7 +25,11 @@ class Settings:
 
 
 def config_path() -> Path:
-    """Return the user config path following XDG/APPDATA conventions."""
+    """Return the user config path following XDG/APPDATA conventions.
+
+    Returns:
+        Path to ``config.toml`` for the current user.
+    """
     if sys.platform == "win32":
         appdata = os.environ.get("APPDATA")
         base = Path(appdata) if appdata else Path.home() / "AppData" / "Roaming"
@@ -34,7 +40,11 @@ def config_path() -> Path:
 
 
 def load_config() -> Settings:
-    """Load configuration from the user config path."""
+    """Load configuration from the user config path.
+
+    Returns:
+        Parsed application settings, with defaults for missing values.
+    """
     settings = Settings()
 
     path = config_path()
@@ -59,7 +69,15 @@ def load_config() -> Settings:
 
 
 def load_project_config(project_root: Path, base_settings: Settings) -> Settings:
-    """Load project-specific overrides from pyproject.toml."""
+    """Load project-specific overrides from pyproject.toml.
+
+    Args:
+        project_root: Project root containing pyproject.toml.
+        base_settings: User settings to override.
+
+    Returns:
+        The updated settings object.
+    """
     pyproject_path = project_root / "pyproject.toml"
     if pyproject_path.exists():
         data = load_toml(pyproject_path)

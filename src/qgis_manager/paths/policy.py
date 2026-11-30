@@ -59,7 +59,15 @@ class PathPolicy:
         )
 
     def excludes(self, name: str, *, at_root: bool = False) -> bool:
-        """Return True when a directory name is excluded by this policy."""
+        """Return True when a directory name is excluded by this policy.
+
+        Args:
+            name: Directory name.
+            at_root: Whether the directory is directly under the walk root.
+
+        Returns:
+            True when the directory is excluded.
+        """
         return name in self.excluded_dirs or (
             at_root and name in self.root_excluded_dirs
         )

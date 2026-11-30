@@ -20,13 +20,28 @@ class DCleanCommand(BaseCommand):
 
     @property
     def name(self) -> str:
+        """Return the command name.
+
+        Returns:
+            Command name.
+        """
         return "dclean"
 
     @property
     def help(self) -> str:
+        """Return the command help text.
+
+        Returns:
+            Help text.
+        """
         return "Remove the deployed plugin from the QGIS profile"
 
     def configure_parser(self, parser: argparse.ArgumentParser) -> None:
+        """Configure command-specific arguments.
+
+        Args:
+            parser: Command parser.
+        """
         self.add_common_args(parser)
         parser.add_argument(
             "--qgis-version",
@@ -41,6 +56,14 @@ class DCleanCommand(BaseCommand):
         )
 
     def execute(self, args: argparse.Namespace) -> int:
+        """Execute the command.
+
+        Args:
+            args: Parsed command-line arguments.
+
+        Returns:
+            Exit code.
+        """
         root = self.project_root(args)
 
         settings = load_config()

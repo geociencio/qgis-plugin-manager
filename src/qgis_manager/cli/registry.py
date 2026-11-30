@@ -43,7 +43,14 @@ COMMAND_CLASSES: tuple[type[BaseCommand], ...] = (
 
 
 def build_commands() -> tuple[BaseCommand, ...]:
-    """Return built-in instances followed by external command entry points."""
+    """Return built-in instances followed by external command entry points.
+
+    Returns:
+        Command instances in registration order.
+
+    Raises:
+        ValueError: If an entry point duplicates a command name.
+    """
     instances: list[BaseCommand] = [
         command_class() for command_class in COMMAND_CLASSES
     ]

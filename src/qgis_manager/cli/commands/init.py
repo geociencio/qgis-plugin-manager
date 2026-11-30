@@ -19,13 +19,28 @@ class InitCommand(BaseCommand):
 
     @property
     def name(self) -> str:
+        """Return the command name.
+
+        Returns:
+            Command name.
+        """
         return "init"
 
     @property
     def help(self) -> str:
+        """Return the command help text.
+
+        Returns:
+            Help text.
+        """
         return "Initialize a new QGIS plugin project scaffolding"
 
     def configure_parser(self, parser: argparse.ArgumentParser) -> None:
+        """Configure command-specific arguments.
+
+        Args:
+            parser: Command parser.
+        """
         parser.add_argument("name", help="Name of the plugin")
         parser.add_argument(
             "--path",
@@ -44,6 +59,14 @@ class InitCommand(BaseCommand):
         )
 
     def execute(self, args: argparse.Namespace) -> int:
+        """Execute the command.
+
+        Args:
+            args: Parsed command-line arguments.
+
+        Returns:
+            Exit code.
+        """
         author = args.author
         if not author:
             author = console.prompt("Author name")

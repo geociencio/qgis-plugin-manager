@@ -14,13 +14,28 @@ class ProfilesCommand(BaseCommand):
 
     @property
     def name(self) -> str:
+        """Return the command name.
+
+        Returns:
+            Command name.
+        """
         return "profiles"
 
     @property
     def help(self) -> str:
+        """Return the command help text.
+
+        Returns:
+            Help text.
+        """
         return "List QGIS profiles and plugin counts"
 
     def configure_parser(self, parser: argparse.ArgumentParser) -> None:
+        """Configure command-specific arguments.
+
+        Args:
+            parser: Command parser.
+        """
         parser.add_argument(
             "--qgis-version",
             type=int,
@@ -31,6 +46,14 @@ class ProfilesCommand(BaseCommand):
         subparsers.add_parser("list", help="List profiles")
 
     def execute(self, args: argparse.Namespace) -> int:
+        """Execute the command.
+
+        Args:
+            args: Parsed command-line arguments.
+
+        Returns:
+            Exit code.
+        """
         if args.action != "list":
             console.echo("❌ Use 'profiles list'.", err=True)
             return 1

@@ -90,7 +90,18 @@ def run_qgis_analyzer(
     capture: bool = False,
     timeout: int = _ANALYZER_TIMEOUT_SECONDS,
 ) -> int:
-    """Run ``qgis-analyzer``, falling back to ``uv run`` when not installed."""
+    """Run ``qgis-analyzer``, falling back to ``uv run`` when not installed.
+
+    Args:
+        root: Project root.
+        subcommand: Analyzer subcommand.
+        *args: Additional analyzer arguments.
+        capture: Capture stdout/stderr.
+        timeout: Maximum runtime in seconds.
+
+    Returns:
+        The analyzer exit code, or 124 on timeout/start failure.
+    """
     result = _run(
         _build_command(root, subcommand, args),
         capture=capture,
@@ -105,7 +116,17 @@ def run_qgis_analyzer_output(
     *args: str,
     timeout: int = _ANALYZER_TIMEOUT_SECONDS,
 ) -> tuple[int, str]:
-    """Run the analyzer and return ``(exit_code, stdout)``."""
+    """Run the analyzer and return ``(exit_code, stdout)``.
+
+    Args:
+        root: Project root.
+        subcommand: Analyzer subcommand.
+        *args: Additional analyzer arguments.
+        timeout: Maximum runtime in seconds.
+
+    Returns:
+        A tuple with the exit code and captured stdout.
+    """
     result = _run(
         _build_command(root, subcommand, args),
         capture=True,

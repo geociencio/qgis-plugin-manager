@@ -1,5 +1,13 @@
 # Development Log: qgis-manage
 
+## [2026-11-29] Phase 2 — Docstring Cleanup
+- **Achievement**: Reduced docs validation from 169 errors to zero.
+- **Changes**:
+    - Added module/class/method docstrings and complete Args/Returns/Raises sections.
+    - Added a CI gate (`scripts/check_docstrings.py`) that fails on errors.
+    - Kept two reviewed indirect `OSError` warnings documented.
+- **Quality**: 463 tests, 96.10 % statements, 90.20 % branches, 94.71 % combined.
+
 ## [2026-11-29] Release v0.18.0 — Docstring Validation
 - **Achievement**: Added `docs validate` and analyzer 1.20 floor.
 - **Changes**:

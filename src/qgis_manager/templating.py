@@ -10,6 +10,13 @@ def render(text: str, **context: str) -> str:
     """Replace ``{{ var }}`` placeholders in ``text`` with values from ``context``.
 
     Unknown placeholders are left untouched.
+
+    Args:
+        text: Template text.
+        **context: Replacement values.
+
+    Returns:
+        Rendered text.
     """
 
     def _replace(match: re.Match[str]) -> str:
@@ -20,5 +27,13 @@ def render(text: str, **context: str) -> str:
 
 
 def render_template(template_path: Path, **context: str) -> str:
-    """Read a template file and render it."""
+    """Read a template file and render it.
+
+    Args:
+        template_path: Template file.
+        **context: Replacement values.
+
+    Returns:
+        Rendered text.
+    """
     return render(template_path.read_text(encoding="utf-8"), **context)

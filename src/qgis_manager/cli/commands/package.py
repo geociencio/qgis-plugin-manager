@@ -28,13 +28,28 @@ class PackageCommand(BaseCommand):
 
     @property
     def name(self) -> str:
+        """Return the command name.
+
+        Returns:
+            Command name.
+        """
         return "package"
 
     @property
     def help(self) -> str:
+        """Return the command help text.
+
+        Returns:
+            Help text.
+        """
         return "Create distributable ZIP package"
 
     def configure_parser(self, parser: argparse.ArgumentParser) -> None:
+        """Configure command-specific arguments.
+
+        Args:
+            parser: Command parser.
+        """
         self.add_common_args(parser, include_profile=False)
         parser.add_argument("-o", "--output", help="Output directory for ZIP")
         parser.add_argument(
@@ -77,6 +92,14 @@ class PackageCommand(BaseCommand):
         )
 
     def execute(self, args: argparse.Namespace) -> int:
+        """Execute the command.
+
+        Args:
+            args: Parsed command-line arguments.
+
+        Returns:
+            Exit code.
+        """
         root = self.project_root(args)
         settings = load_project_config(root, load_config())
         self._sync_version(root, args)
@@ -251,11 +274,11 @@ class PackageCommand(BaseCommand):
             show_pos=True,
         ) as bar:
 
-            def update_bar(n: int) -> None:
+            def _update_bar(n: int) -> None:
                 if bar.length == 100:
                     bar.length = n
                     bar.update(0)
                 else:
                     bar.update(n)
 
-            return workflow.create(request, callback=update_bar).zip_path
+            return workflow.create(request, callback=_update_bar).zip_path

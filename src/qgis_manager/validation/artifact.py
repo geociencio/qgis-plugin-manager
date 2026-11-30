@@ -69,10 +69,21 @@ class ArtifactResult:
 
     @property
     def is_valid(self) -> bool:
+        """Return True when no blocking errors were recorded.
+
+        Returns:
+            True when the artifact has no errors.
+        """
         return not self.errors
 
     def add(self, check_id: str, status: str, message: str) -> None:
-        """Append a check and mirror it into errors/warnings."""
+        """Append a check and mirror it into errors/warnings.
+
+        Args:
+            check_id: Stable check identifier.
+            status: ``error``, ``warning`` or ``info``.
+            message: Human-readable finding.
+        """
         blocking = status == "error"
         self.checks.append(ArtifactCheck(check_id, status, message, blocking))
         if blocking:
@@ -81,7 +92,11 @@ class ArtifactResult:
             self.warnings.append(f"{check_id}: {message}")
 
     def to_dict(self) -> dict[str, object]:
-        """Return a JSON-serializable representation."""
+        """Return a JSON-serializable representation.
+
+        Returns:
+            A dictionary with path, root and checks.
+        """
         return {
             "path": str(self.path),
             "root": self.root,
@@ -336,7 +351,20 @@ def validate_artifact(
     icon_min_px: int = 32,
     strict_permissions: bool = False,
 ) -> ArtifactResult:
-    """Validate a built plugin ZIP without reading the source tree."""
+    """Validate a built plugin ZIP without reading the source tree.
+
+    Args:
+        zip_path: Built plugin ZIP.
+        max_size_mb: Maximum compressed ZIP size.
+        icon_min_px: Minimum icon width/height.
+        strict_permissions: Treat bad permissions as errors.
+
+    Returns:
+        Artifact validation result.
+
+    Raises:
+        ArtifactError: If the ZIP is missing or unreadable.
+    """
     if not zip_path.is_file():
         raise ArtifactError(f"ZIP not found: {zip_path}")
     try:

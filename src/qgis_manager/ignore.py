@@ -94,16 +94,36 @@ class IgnoreMatcher:
     """
 
     def __init__(self, project_root: Path, include_dev: bool = False):
+        """Initialize the matcher.
+
+        Args:
+            project_root: Root used to resolve paths.
+            include_dev: Include development directories.
+        """
         self.project_root = project_root
         self.patterns = load_ignore_patterns(project_root, include_dev)
         self._nested_cache: dict[Path, list[str]] = {}
 
     def should_exclude(self, path: Path) -> bool:
-        """Determine if a path is excluded, honoring ordered ``!`` negations."""
+        """Determine if a path is excluded, honoring ordered ``!`` negations.
+
+        Args:
+            path: Path to test.
+
+        Returns:
+            True when the path is excluded.
+        """
         return self.explain(path)[0]
 
     def explain(self, path: Path) -> tuple[bool, str | None]:
-        """Return the final decision and the winning rule for a path."""
+        """Return the final decision and the winning rule for a path.
+
+        Args:
+            path: Path to test.
+
+        Returns:
+            A ``(excluded, rule)`` tuple.
+        """
         try:
             rel_path = path.relative_to(self.project_root)
         except ValueError:

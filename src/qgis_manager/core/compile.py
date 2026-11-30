@@ -173,7 +173,11 @@ def compile_docs(
 
 
 def get_rcc_tool() -> str | None:
-    """Find the best available RCC tool on the system PATH."""
+    """Find the best available RCC tool on the system PATH.
+
+    Returns:
+        The RCC executable name, or None when none is available.
+    """
     tools = ["pyside6-rcc", "pyside2-rcc", "pyrcc5"]
     for tool in tools:
         if shutil.which(tool):
@@ -182,7 +186,11 @@ def get_rcc_tool() -> str | None:
 
 
 def get_uic_tool() -> str | None:
-    """Find the best available UIC tool (pyuic6 preferred over pyuic5)."""
+    """Find the best available UIC tool (pyuic6 preferred over pyuic5).
+
+    Returns:
+        The UIC executable name, or None when none is available.
+    """
     tools = ["pyuic6", "pyuic5"]
     for tool in tools:
         if shutil.which(tool):
@@ -235,7 +243,14 @@ def count_compile_steps(project_root: Path, res_type: str | Sequence[str]) -> in
 
 
 def verify_resource_patch(py_file: Path) -> bool:
-    """Verify that a resource file contains correct imports."""
+    """Verify that a resource file contains correct imports.
+
+    Args:
+        py_file: Generated resource module.
+
+    Returns:
+        True when the imports are valid.
+    """
     try:
         content = py_file.read_text(encoding="utf-8")
         if (
@@ -255,6 +270,12 @@ def patch_resource_file(py_file: Path) -> bool:
     """Patch the generated .py resource file to use relative imports.
 
     RCC sometimes generates 'import resources_rc' which fails in a plugin package.
+
+    Args:
+        py_file: Generated resource module.
+
+    Returns:
+        True when the file was patched.
     """
     if not py_file.exists():
         return False
@@ -299,6 +320,12 @@ def patch_ui_file(py_file: Path) -> bool:
     pyuic emits ``from PyQt5``/``from PyQt6``/``from PySide2``/``from PySide6``
     imports, which fail inside a QGIS plugin. Replace them with
     ``from qgis.PyQt``.
+
+    Args:
+        py_file: Generated UI module.
+
+    Returns:
+        True when the file was patched.
     """
     if not py_file.exists():
         return False
@@ -329,10 +356,24 @@ class CompileContext:
     timeout: int = COMPILE_TIMEOUT_SECONDS
 
     def emit(self, message: str) -> None:
+        """Forward a progress event to the optional callback.
+
+        Args:
+            message: Event line to emit.
+        """
         if self.callback:
             self.callback(message)
 
     def run(self, command: list[str], label: str) -> bool:
+        """Run one compiler command with a timeout.
+
+        Args:
+            command: Command and arguments.
+            label: Human-readable label for errors.
+
+        Returns:
+            True when the command completed successfully.
+        """
         try:
             subprocess.run(
                 command,
@@ -400,7 +441,16 @@ def compile_ui_files(
     callback: Callable[[str], Any] | None = None,
     jobs: int = 1,
 ) -> bool:
-    """Compile .ui files to Python using pyuic (PyQt5/PyQt6/PySide)."""
+    """Compile .ui files to Python using pyuic (PyQt5/PyQt6/PySide).
+
+    Args:
+        project_root: Root directory of the plugin project.
+        callback: Optional progress callback.
+        jobs: Number of files to compile concurrently.
+
+    Returns:
+        True when every UI file succeeded or there was nothing to do.
+    """
     ui_files = _iter_compile_sources(project_root, "*.ui")
     if not ui_files:
         return True
@@ -412,7 +462,7 @@ def compile_ui_files(
         return False
     context = CompileContext(project_root, callback)
 
-    def work(ui: Path) -> tuple[bool, list[str]]:
+    def _work(ui: Path) -> tuple[bool, list[str]]:
         py_file = ui.with_suffix(".py")
         rel_ui = ui.relative_to(project_root)
         events = [f"START:UI {rel_ui.name}"]
@@ -437,7 +487,7 @@ def compile_ui_files(
 
     results = _run_jobs(
         ui_files,
-        work,
+        _work,
         jobs,
         on_result=lambda result: _emit_result(context, result),
     )
@@ -536,6 +586,7 @@ def compile_qt_resources(
         project_root: Root directory of the plugin project.
         res_type: One of ``resources``, ``translations``, ``docs`` or ``all``.
         callback: Optional progress callback.
+        jobs: Number of files to compile concurrently.
 
     Returns:
         True when every requested step succeeded (or there was nothing to do),

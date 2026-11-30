@@ -33,12 +33,20 @@ class BumpCommand(BaseCommand):
 
     @property
     def name(self) -> str:
-        """Command name as it appears in the CLI."""
+        """Command name as it appears in the CLI.
+
+        Returns:
+            Command name.
+        """
         return "bump"
 
     @property
     def help(self) -> str:
-        """Help text for the command."""
+        """Help text for the command.
+
+        Returns:
+            Help text.
+        """
         return "Automate project versioning"
 
     def configure_parser(self, parser: argparse.ArgumentParser) -> None:

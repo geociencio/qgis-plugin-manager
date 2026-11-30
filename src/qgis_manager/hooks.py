@@ -1,3 +1,5 @@
+"""Project hook discovery and bounded execution."""
+
 import ast
 import importlib.util
 import logging
@@ -38,6 +40,14 @@ class HookPolicy:
     inherit_env: bool = False
 
     def environment(self, project_root: Path) -> dict[str, str]:
+        """Build the minimal environment for a hook process.
+
+        Args:
+            project_root: Project root exposed to the hook.
+
+        Returns:
+            Environment variables for the subprocess.
+        """
         source = (
             os.environ
             if self.inherit_env
@@ -51,8 +61,14 @@ class HookPolicy:
 def discover_python_hooks(project_root: Path) -> list[str]:
     """Return standard hook names without importing ``plugin_hooks.py``.
 
-    ``hooks list`` must not execute project-controlled code.  The file is read
+    ``hooks list`` must not execute project-controlled code. The file is read
     and parsed, so a syntax error yields an empty list instead of a crash.
+
+    Args:
+        project_root: Project root containing ``plugin_hooks.py``.
+
+    Returns:
+        Standard hook names found in the module, in canonical order.
     """
     hooks_file = project_root / "plugin_hooks.py"
     if not hooks_file.exists():
@@ -137,6 +153,16 @@ def run_hook(
 ) -> bool:
     """
     Run a hook, prioritizing native Python hooks then falling back to command.
+
+    Args:
+        name: Hook name.
+        command: Optional shell/script command.
+        project_root: Project root.
+        context: Optional hook context.
+        policy: Execution policy.
+
+    Returns:
+        True when the hook succeeds or is absent; False on failure.
     """
     # 1. Try native Python hook first
     ctx = context or {"project_root": project_root}

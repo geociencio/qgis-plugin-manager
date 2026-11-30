@@ -6,7 +6,18 @@ from pathlib import Path
 
 
 def get_qgis_plugin_dir(profile: str = "default", version: int = 3) -> Path:
-    """Detect the QGIS plugin directory based on the OS and version."""
+    """Detect the QGIS plugin directory based on the OS and version.
+
+    Args:
+        profile: QGIS profile name.
+        version: Major QGIS version.
+
+    Returns:
+        The profile's Python plugins directory.
+
+    Raises:
+        OSError: If the platform or Windows APPDATA is unavailable.
+    """
     if sys.platform == "linux":
         return (
             Path.home()

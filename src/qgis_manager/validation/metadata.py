@@ -97,7 +97,14 @@ def _validate_boolean_fields(metadata: dict[str, Any], warnings: list[str]) -> N
 
 
 def validate_metadata(metadata: dict[str, Any]) -> ValidationResult:
-    """Validate plugin metadata against QGIS requirements."""
+    """Validate plugin metadata against QGIS requirements.
+
+    Args:
+        metadata: Parsed metadata mapping.
+
+    Returns:
+        Validation result with errors and warnings.
+    """
     errors: list[str] = []
     warnings: list[str] = []
     _validate_required(metadata, errors)

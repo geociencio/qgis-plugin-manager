@@ -39,6 +39,15 @@ class ProjectWalker:
         include_cache_dirs: bool = False,
         project_root: Path | None = None,
     ) -> None:
+        """Initialize the walker.
+
+        Args:
+            root: Directory to walk.
+            policy: Exclusion policy.
+            extra_exclude: Optional project-specific predicate.
+            include_cache_dirs: Yield cache dirs instead of descending.
+            project_root: Root used for root-only policy decisions.
+        """
         self.root = root
         self.project_root = project_root or root
         self.policy = policy
@@ -49,7 +58,11 @@ class ProjectWalker:
         return bool(self.extra_exclude and self.extra_exclude(path))
 
     def entries(self) -> Iterator[WalkEntry]:
-        """Yield sorted directory entries, pruning excluded directories."""
+        """Yield sorted directory entries, pruning excluded directories.
+
+        Yields:
+            One entry per visited directory.
+        """
         for current, dirnames, filenames in os.walk(
             self.root, topdown=True, followlinks=False
         ):
@@ -77,13 +90,21 @@ class ProjectWalker:
             yield WalkEntry(root, allowed, visible_files, cache_dirs)
 
     def files(self) -> Iterator[Path]:
-        """Yield files in deterministic order."""
+        """Yield files in deterministic order.
+
+        Yields:
+            Paths to non-symlink files.
+        """
         for entry in self.entries():
             for name in entry.filenames:
                 yield entry.root / name
 
     def root_items(self) -> Iterator[Path]:
-        """Yield sorted root entries, applying the policy and extra rules."""
+        """Yield sorted root entries, applying the policy and extra rules.
+
+        Yields:
+            Root-level files and directories that pass the policy.
+        """
         for path in sorted(self.root.iterdir()):
             if path.is_symlink() or self.policy.excludes(
                 path.name, at_root=self.root == self.project_root

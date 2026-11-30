@@ -30,21 +30,46 @@ class BaseCommand(ABC):
 
     @abstractmethod
     def configure_parser(self, parser: argparse.ArgumentParser) -> None:
-        """Configure command-specific arguments."""
+        """Configure command-specific arguments.
+
+        Args:
+            parser: Command parser to configure.
+        """
 
     @abstractmethod
     def execute(self, args: argparse.Namespace) -> int:
-        """Execute the command."""
+        """Execute the command.
+
+        Args:
+            args: Parsed command arguments.
+        """
 
     def project_root(self, args: argparse.Namespace) -> Path:
-        """Resolve the project root from the common ``path`` argument."""
+        """Resolve the project root from the common ``path`` argument.
+
+        Args:
+            args: Parsed command arguments.
+
+        Returns:
+            The resolved project root.
+
+        Raises:
+            CliError: If no project root can be found.
+        """
         try:
             return find_project_root(Path(args.path))
         except FileNotFoundError as exc:
             raise CliError(str(exc)) from exc
 
     def run(self, args: argparse.Namespace) -> int:
-        """Run the command, printing expected errors with their exit code."""
+        """Run the command, printing expected errors with their exit code.
+
+        Args:
+            args: Parsed command arguments.
+
+        Returns:
+            The command exit code.
+        """
         try:
             return self.execute(args)
         except KeyboardInterrupt:
@@ -61,7 +86,13 @@ class BaseCommand(ABC):
         include_path: bool = True,
         include_profile: bool = True,
     ) -> None:
-        """Add common arguments shared across multiple commands."""
+        """Add common arguments shared across multiple commands.
+
+        Args:
+            parser: Parser to configure.
+            include_path: Add the positional project path.
+            include_profile: Add the optional profile argument.
+        """
         if include_path:
             parser.add_argument(
                 "path",

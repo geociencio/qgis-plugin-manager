@@ -19,13 +19,28 @@ class InstallDepsCommand(BaseCommand):
 
     @property
     def name(self) -> str:
+        """Return the command name.
+
+        Returns:
+            Command name.
+        """
         return "install-deps"
 
     @property
     def help(self) -> str:
+        """Return the command help text.
+
+        Returns:
+            Help text.
+        """
         return "Install plugin dependencies to a local folder"
 
     def configure_parser(self, parser: argparse.ArgumentParser) -> None:
+        """Configure command-specific arguments.
+
+        Args:
+            parser: Command parser.
+        """
         parser.add_argument("--path", default=".", help="Project root directory")
         parser.add_argument(
             "--target", default="libs", help="Target directory for libraries"
@@ -43,6 +58,14 @@ class InstallDepsCommand(BaseCommand):
         )
 
     def execute(self, args: argparse.Namespace) -> int:
+        """Execute the command.
+
+        Args:
+            args: Parsed command-line arguments.
+
+        Returns:
+            Exit code.
+        """
         root = self.project_root(args)
         policy = DependencyPolicy(timeout=args.timeout, dry_run=args.dry_run)
         if install_external_libs(root, args.target, policy=policy):

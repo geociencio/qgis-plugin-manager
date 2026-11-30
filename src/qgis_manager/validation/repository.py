@@ -61,7 +61,15 @@ def _validate_repository_fields(
 def validate_official_compliance(
     project_root: Path, metadata: dict[str, Any] | None = None
 ) -> ValidationResult:
-    """Check if the project complies with official QGIS repository rules."""
+    """Check if the project complies with official QGIS repository rules.
+
+    Args:
+        project_root: Project root.
+        metadata: Optional metadata mapping.
+
+    Returns:
+        Validation result with repository errors.
+    """
     errors: list[str] = []
     _validate_required_files(project_root, errors)
     binaries = _find_prohibited_binaries(project_root)

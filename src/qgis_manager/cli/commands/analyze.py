@@ -15,13 +15,28 @@ class AnalyzeCommand(BaseCommand):
 
     @property
     def name(self) -> str:
+        """Return the command name.
+
+        Returns:
+            Command name.
+        """
         return "analyze"
 
     @property
     def help(self) -> str:
+        """Return the command help text.
+
+        Returns:
+            Help text.
+        """
         return "Run QGIS Plugin Analyzer on the project"
 
     def configure_parser(self, parser: argparse.ArgumentParser) -> None:
+        """Configure command-specific arguments.
+
+        Args:
+            parser: Command parser.
+        """
         self.add_common_args(parser, include_profile=False)
         parser.add_argument(
             "--json",
@@ -36,6 +51,14 @@ class AnalyzeCommand(BaseCommand):
         )
 
     def execute(self, args: argparse.Namespace) -> int:
+        """Execute the command.
+
+        Args:
+            args: Parsed command-line arguments.
+
+        Returns:
+            Exit code.
+        """
         root = self.project_root(args)
         if not args.json:
             console.echo(f"🔍 Analyzing project at {root}...")

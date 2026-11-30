@@ -76,7 +76,13 @@ def uninstall_plugin(
 
 
 def rotate_backups(parent_dir: Path, slug: str, limit: int) -> None:
-    """Keep only the N most recent backups for a plugin."""
+    """Keep only the N most recent backups for a plugin.
+
+    Args:
+        parent_dir: Directory containing the plugin and its backups.
+        slug: Plugin slug whose backups should be rotated.
+        limit: Maximum number of backups to keep.
+    """
     if limit <= 0:
         return
 
@@ -208,7 +214,16 @@ def sync_directory(
     project_root: Path | None = None,
     target_root: Path | None = None,
 ) -> None:
-    """Sync source to destination only copying changed files (rsync-like)."""
+    """Sync source to destination only copying changed files (rsync-like).
+
+    Args:
+        src: Source directory.
+        dst: Destination directory.
+        matcher: Ignore matcher for source and destination entries.
+        manifest: Optional deployment manifest cache.
+        project_root: Project root used for manifest keys.
+        target_root: Deployment root used for manifest keys.
+    """
     if not dst.exists():
         dst.mkdir(parents=True)
     source_root = project_root or src
@@ -318,7 +333,18 @@ def prepare_deploy(
     request: DeployRequest,
     metadata_reader: Callable[[Path], dict[str, Any]] = get_plugin_metadata,
 ) -> DeployPlan:
-    """Validate metadata and the target path without mutating anything."""
+    """Validate metadata and the target path without mutating anything.
+
+    Args:
+        request: Deployment request to validate.
+        metadata_reader: Callable returning plugin metadata.
+
+    Returns:
+        A validated deployment plan.
+
+    Raises:
+        ValueError: If the slug or target path is unsafe.
+    """
     metadata = metadata_reader(request.project_root)
     slug = validate_slug(str(metadata["slug"]), source="plugin metadata")
     target_path = request.target_dir / slug
@@ -345,17 +371,38 @@ class DeployWorkflow:
         metadata_reader: Callable[[Path], dict[str, Any]] = get_plugin_metadata,
         deploy: Callable[..., None] | None = None,
     ) -> None:
+        """Initialize the deployment workflow.
+
+        Args:
+            metadata_reader: Callable returning plugin metadata.
+            deploy: Deployment callable; defaults to deploy_plugin.
+        """
         self.metadata_reader = metadata_reader
         self.deploy = deploy or deploy_plugin
 
     def prepare(self, request: DeployRequest) -> DeployPlan:
-        """Prepare a deployment plan."""
+        """Prepare a deployment plan.
+
+        Args:
+            request: Deployment request to validate.
+
+        Returns:
+            A validated deployment plan.
+        """
         return prepare_deploy(request, self.metadata_reader)
 
     def execute(
         self, plan: DeployPlan, callback: Callable[[int], Any] | None = None
     ) -> DeployResult:
-        """Run the deployment described by ``plan``."""
+        """Run the deployment described by ``plan``.
+
+        Args:
+            plan: Validated deployment plan.
+            callback: Optional progress callback.
+
+        Returns:
+            The deployment result.
+        """
         self.deploy(
             plan.request.project_root,
             dest_dir=plan.request.target_dir,
@@ -372,11 +419,20 @@ class DeployWorkflow:
 def plan_deploy(
     project_root: Path, target_path: Path, no_backup: bool = False
 ) -> dict[str, int | bool]:
-    """Count files that a deploy would copy or delete without mutating anything."""
+    """Count files that a deploy would copy or delete without mutating anything.
+
+    Args:
+        project_root: Plugin project root.
+        target_path: Deployed plugin directory.
+        no_backup: Whether backups are disabled.
+
+    Returns:
+        Counts for copy/delete operations and whether a backup is planned.
+    """
     matcher = IgnoreMatcher(project_root, include_dev=False)
     copy_count = 0
 
-    def walk(src: Path, dst: Path) -> None:
+    def _walk(src: Path, dst: Path) -> None:
         nonlocal copy_count
         for item in src.iterdir():
             if item.is_symlink() or matcher.should_exclude(item):
@@ -385,7 +441,7 @@ def plan_deploy(
                 continue
             dest_item = dst / item.name
             if item.is_dir():
-                walk(item, dest_item)
+                _walk(item, dest_item)
             elif (
                 dest_item.is_symlink()
                 or not dest_item.exists()
@@ -393,7 +449,7 @@ def plan_deploy(
             ):
                 copy_count += 1
 
-    walk(project_root, target_path)
+    _walk(project_root, target_path)
     return {
         "copy": copy_count,
         "delete": _count_destination_changes(project_root, target_path, matcher),
@@ -412,6 +468,16 @@ def deploy_plugin(
     use_manifest: bool = True,
 ) -> None:
     """Deploy the plugin to the QGIS directory.
+
+    Args:
+        project_root: Plugin project root.
+        dest_dir: Destination plugins directory; auto-detected when omitted.
+        no_backup: Skip the pre-deployment backup.
+        profile: QGIS profile name.
+        qgis_version: Major QGIS version.
+        callback: Optional progress callback.
+        max_backups: Maximum backups to retain after rotation.
+        use_manifest: Reuse the deployment manifest cache.
 
     Raises:
         ValueError: If the plugin metadata produces an unsafe/empty slug or the

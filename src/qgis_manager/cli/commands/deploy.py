@@ -36,13 +36,28 @@ class DeployCommand(BaseCommand):
 
     @property
     def name(self) -> str:
+        """Return the command name.
+
+        Returns:
+            Command name.
+        """
         return "deploy"
 
     @property
     def help(self) -> str:
+        """Return the command help text.
+
+        Returns:
+            Help text.
+        """
         return "Deploy the plugin to the local QGIS profile"
 
     def configure_parser(self, parser: argparse.ArgumentParser) -> None:
+        """Configure command-specific arguments.
+
+        Args:
+            parser: Command parser.
+        """
         self.add_common_args(parser)
         parser.add_argument(
             "--no-backup",
@@ -92,6 +107,14 @@ class DeployCommand(BaseCommand):
         )
 
     def execute(self, args: argparse.Namespace) -> int:
+        """Execute the command.
+
+        Args:
+            args: Parsed command-line arguments.
+
+        Returns:
+            Exit code.
+        """
         if args.interactive and args.yes:
             console.echo(
                 "❌ --interactive and --yes cannot be used together.", err=True

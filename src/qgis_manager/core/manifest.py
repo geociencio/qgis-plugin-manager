@@ -36,6 +36,12 @@ class DeployManifest:
     """Per-project cache of content digests for one deployment target."""
 
     def __init__(self, project_root: Path, target_path: Path) -> None:
+        """Initialize the manifest for one target.
+
+        Args:
+            project_root: Plugin project root.
+            target_path: Deployed plugin directory.
+        """
         self.project_root = project_root
         self.target_path = target_path
         self.path = project_root / _MANIFEST_DIR / _MANIFEST_NAME
@@ -90,7 +96,15 @@ class DeployManifest:
         )
 
     def needs_copy(self, src: Path, dst: Path) -> bool:
-        """Return True when the target differs, using cached digests when safe."""
+        """Return True when the target differs, using cached digests when safe.
+
+        Args:
+            src: Source file.
+            dst: Destination file.
+
+        Returns:
+            True when the destination must be copied.
+        """
         key = self._source_key(src)
         if key is None:
             return True
@@ -130,7 +144,14 @@ class DeployManifest:
         source_hash: str | None = None,
         target_hash: str | None = None,
     ) -> None:
-        """Record current source/target fingerprints for a file."""
+        """Record current source/target fingerprints for a file.
+
+        Args:
+            src: Source file.
+            dst: Destination file.
+            source_hash: Optional precomputed source digest.
+            target_hash: Optional precomputed target digest.
+        """
         key = self._source_key(src)
         if key is None or not dst.is_file():
             return

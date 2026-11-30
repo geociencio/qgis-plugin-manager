@@ -28,12 +28,20 @@ class ValidateCommand(BaseCommand):
 
     @property
     def name(self) -> str:
-        """Command name as it appears in the CLI."""
+        """Command name as it appears in the CLI.
+
+        Returns:
+            Command name.
+        """
         return "validate"
 
     @property
     def help(self) -> str:
-        """Help text for the command."""
+        """Help text for the command.
+
+        Returns:
+            Help text.
+        """
         return "Validate metadata.txt compliance and project structure"
 
     def configure_parser(self, parser: argparse.ArgumentParser) -> None:

@@ -23,7 +23,7 @@ def make_compile_callback(bar: Any) -> Callable[[str], None]:
         ``START:...``, ``PROGRESS:...`` or ``DONE:...``.
     """
 
-    def callback(line: str) -> None:
+    def _callback(line: str) -> None:
         msg = line.split(":", 1)[1] if ":" in line else line
         short_msg = msg[:40] + "..." if len(msg) > 40 else msg
 
@@ -42,4 +42,4 @@ def make_compile_callback(bar: Any) -> Callable[[str], None]:
         elif line.startswith("DONE:"):
             bar.update(1)
 
-    return callback
+    return _callback
